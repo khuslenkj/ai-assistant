@@ -22,6 +22,7 @@ export const AppHeader = () => {
       <nav className="flex items-center gap-1">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
+          
           return (
             <Link
               key={href}
