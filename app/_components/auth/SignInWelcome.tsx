@@ -11,7 +11,8 @@ export const SignInWelcome = () => (
       <p className="mt-4 leading-7 text-zinc-300">Sign in to chat with your AI assistant and create images.</p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <button className="px-6 py-3 bg-[#99F6E4] rounded-xl text-base text-[#042F2E] font-semibold">Sign in</button>
+        <button className="px-4 py-3 bg-[#99F6E4] rounded-xl text-base text-[#042F2E] font-semibold">Sign in</button>
+        <button className="px-4 py-3 text-[#99F6E4] text-base font-medium ">Create account</button>
       </div>
     </section>
   </main>
