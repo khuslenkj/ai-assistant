@@ -14,10 +14,10 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
   const { userId } = await auth();
   return (
     <html lang="en">
-      <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
+      <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark max-h-screen">
         <ClerkProvider>
           {userId ? (
-            <div>
+            <div className="h-screen">
               <AppHeader />
               {children}
             </div>
