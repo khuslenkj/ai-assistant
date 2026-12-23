@@ -1,7 +1,12 @@
+'use client'
 import type { PropsWithChildren } from "react";
-import { Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, Loader } from "lucide-react";
+import { useWorkspaceContext } from "@/app/_components/WorkspaceProvider";
 
-export const ImagePageContent = ({ children }: PropsWithChildren) => (
+export const ImagePageContent = ({ children }: PropsWithChildren) => {
+  const {image, pending} = useWorkspaceContext()
+
+  return (
   <main className="min-h-0 flex-1 overflow-y-auto bg-[#091414] px-5 py-8 sm:px-8 sm:py-10">
     <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.2fr)] lg:items-start">
       <section className="space-y-5">
@@ -14,16 +19,16 @@ export const ImagePageContent = ({ children }: PropsWithChildren) => (
       </section>
       <section className="min-w-0 space-y-4">
         <h2 className="text-lg font-semibold">Current image</h2>
-        <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:min-h-[28rem]">
-          <div className="max-w-sm space-y-3 text-center">
+        <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/3 p-4 sm:min-h-[28rem] relative">
+          <div className={`max-w-sm space-y-3 text-center absolute`}>
             <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-teal-300/20 bg-teal-300/10">
-              <ImageIcon className="text-teal-300" size={22} />
+              { pending ? <Loader size={22} className="text-teal-300 animate-spin"/> : <ImageIcon className="text-teal-300" size={22} /> }
             </div>
-            <p className="font-medium text-zinc-200">No image available</p>
-            <p className="text-sm leading-6 text-zinc-500">Image generation is currently unavailable.</p>
+            <p className="font-medium text-zinc-200">{pending ? 'Generating a image' : 'Make your imagination true'}</p>
           </div>
+          <img className={`z-10 ${pending ? 'hidden' : ''}`} src={image?.url} alt={image?.prompt} />
         </div>
       </section>
     </div>
   </main>
-);
+)};
