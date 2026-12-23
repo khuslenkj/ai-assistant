@@ -7,5 +7,5 @@ type WorkSpace = {
     pending: boolean
     error: string
     image: GenerateImage | null
-    send: () => void
+    send: (prompt: string) => Promise<void>
 }

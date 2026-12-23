@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ClerkProvider, useAuth } from "@clerk/nextjs";
 import { AppHeader, SignInWelcome } from "./_components";
 import { auth } from "@clerk/nextjs/server";
+import { WorkspaceProvider } from "./_components/WorkspaceProvider";
 
 export const metadata: Metadata = {
   title: "AI Assistant",
@@ -17,10 +18,12 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
       <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark max-h-screen">
         <ClerkProvider>
           {userId ? (
-            <div className="h-screen">
-              <AppHeader />
-              {children}
-            </div>
+            <WorkspaceProvider>
+              <div className="h-screen">
+                <AppHeader />
+                {children}
+              </div>
+            </WorkspaceProvider>
           ) : (
             <SignInWelcome />
           )}
