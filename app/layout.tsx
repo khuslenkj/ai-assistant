@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ClerkProvider, useAuth } from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
 import { AppHeader, SignInWelcome } from "./_components";
 import { auth } from "@clerk/nextjs/server";
 import { WorkspaceProvider } from "./_components/WorkspaceProvider";
@@ -19,7 +19,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         <ClerkProvider>
           {userId ? (
             <WorkspaceProvider>
-              <div className="h-screen">
+              <div className="flex h-dvh flex-col">
                 <AppHeader />
                 {children}
               </div>
